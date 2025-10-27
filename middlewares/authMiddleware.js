@@ -20,3 +20,13 @@ exports.admin = (req, res, next) => {
   if (!req.user || req.user.role !== 'ADMIN') return res.status(403).json({ message: 'Admin only route' });
   next();
 };
+
+
+// Block admins from performing user-only actions
+exports.blockAdminForUsers = (req, res, next) => {
+  if (!req.user) return res.status(401).json({ message: 'Not authorized' });
+  if (req.user.role === 'ADMIN') {
+    return res.status(403).json({ message: 'Admins cannot perform this action' });
+  }
+  next();
+};

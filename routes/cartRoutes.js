@@ -1,9 +1,9 @@
 const express = require('express');
 const router = express.Router();
-const { protect } = require('../middlewares/authMiddleware');
+const { protect, blockAdminForUsers } = require('../middlewares/authMiddleware');
 const { getCart, addOrUpdateItem, removeItem } = require('../controllers/cartController');
 
-router.use(protect);
+router.use(protect, blockAdminForUsers);
 router.get('/', getCart);
 router.post('/items', addOrUpdateItem);
 router.delete('/items/:productId', removeItem);
